@@ -51,6 +51,7 @@ def main():
             mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, 0, IRTIFA)
         # TODO 1: 
         while True:
+            irtifa = kayit_al(iha, yazici, baslangic)
             if irtifa != None and irtifa > IRTIFA*0.95:
                 print("Kalkis tamam, irtifa:", irtifa)
             break

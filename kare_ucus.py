@@ -42,13 +42,9 @@ def main():
         yazici.writerow(["zaman_s", "enlem", "boylam", "irtifa_m"])
         baslangic = time.time()
         mod_ayarla(iha, "GUIDED")
-        iha.mav.request_data_stream_send(
-            iha.target_system, iha.target_component,
-            mavutil.mavlink.MAV_DATA_STREAM_ALL, 10, 1)
         iha.arducopter_arm()
         iha.motors_armed_wait()
         print("Motorlar acik")
-        time.sleep(1)
 
         iha.mav.command_long_send(
             iha.target_system, iha.target_component,
@@ -58,7 +54,7 @@ def main():
             irtifa = kayit_al(iha, yazici, baslangic)
             if irtifa != None and irtifa > IRTIFA*0.95:
                 print("Kalkis tamam, irtifa:", irtifa)
-            break
+                break
         #   TODO 2: karenin 4 köşesini (kuzey, doğu) listesi olarak tanımla.
         # İpucu: ilk köşe (KENAR, 0) olabilir. Son köşe kalkış noktası (0, 0).
         koseler = [ (KENAR, 0), (KENAR, KENAR), (0, KENAR), (0, 0) ]

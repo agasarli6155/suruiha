@@ -63,18 +63,19 @@ def main():
             
             # TODO 3: köşeye ulaşana kadar bekle ve bu sırada kayıt al.
                 while True:
+                    kayit_al(iha, yazici, baslangic)
                     pos = iha.recv_match(type="LOCAL_POSITION_NED", blocking=True, timeout=1)
-                    if math.hypot(kuzey - pos.x, dogu - pos.y) < 1.0:
+                    if pos is not None and math.hypot(kuzey - pos.x, dogu - pos.y) < 1.0:
                         break
             # İpucu: LOCAL_POSITION_NED mesajındaki x, y ile hedef arasındaki
             # mesafe 1 m'nin altına inince bir sonraki köşeye geç.
                 print("Köşeye ulasildi:", kuzey, dogu)
-                mod_ayarla(iha, "LAND")
+        mod_ayarla(iha, "LAND")
         # TODO 4: irtifa 0,3 m'nin altına inene kadar kayıt almaya devam et.
         while True:
             irtifa = kayit_al(iha, yazici, baslangic)
             if irtifa != None and irtifa < 0.3:
                 break
-            print("İniş tamam, kayit: ucus_kaydi.csv")
+        print("İniş tamam, kayit: ucus_kaydi.csv")
 if __name__ == "__main__":
         main()
